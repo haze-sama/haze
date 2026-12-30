@@ -373,7 +373,8 @@ if (cardItems && cardPopup && cardPopupImage && cardPopupText && cardPopupClose)
         item.addEventListener('click', () => {
             const imageSrc = item.getAttribute('data-image');
             const textContent = item.getAttribute('data-text');
-            cardPopupImage.src = imageSrc;
+            cardPopupImage.style.display = imageSrc ? '' : 'none';
+            if (imageSrc) cardPopupImage.src = imageSrc;
             cardPopupText.textContent = textContent;
             cardPopup.style.display = 'flex';
             document.body.style.overflow = 'hidden'; // Bloquear scroll de fondo
@@ -382,7 +383,7 @@ if (cardItems && cardPopup && cardPopupImage && cardPopupText && cardPopupClose)
 
     cardPopupClose.addEventListener('click', () => {
         cardPopup.style.display = 'none';
-        cardPopupImage.src = '';
+        cardPopupImage.removeAttribute('src');
         cardPopupText.textContent = '';
         document.body.style.overflow = ''; // Restaurar scroll
     });
@@ -390,7 +391,7 @@ if (cardItems && cardPopup && cardPopupImage && cardPopupText && cardPopupClose)
     cardPopup.addEventListener('click', (e) => {
         if (e.target === cardPopup) {
             cardPopup.style.display = 'none';
-            cardPopupImage.src = '';
+            cardPopupImage.removeAttribute('src');
             cardPopupText.textContent = '';
             document.body.style.overflow = ''; // Restaurar scroll
         }
